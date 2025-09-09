@@ -3,12 +3,19 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Users, Shield, Utensils, Smartphone } from "lucide-react"
 import { useRouter } from "next/navigation"
+import Script from "next/script"   // ✅ import Script
 
 export default function HomePage() {
   const router = useRouter()
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-50 to-red-50">
+      {/* ✅ External Script */}
+      <Script 
+        src="https://www.noupe.com/embed/01992d885ba97b129b1c1a28eb96b2d9c0b9.js" 
+        strategy="afterInteractive" 
+      />
+
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -17,7 +24,9 @@ export default function HomePage() {
               <Utensils className="h-8 w-8 text-orange-600" />
               <h1 className="text-2xl font-bold text-gray-900">Foodies</h1>
             </div>
-            <p className="text-sm text-gray-600 hidden sm:block">Delicious Indian Food Delivered Fast</p>
+            <p className="text-sm text-gray-600 hidden sm:block">
+              Delicious Indian Food Delivered Fast
+            </p>
           </div>
         </div>
       </header>
